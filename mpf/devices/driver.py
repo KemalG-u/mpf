@@ -118,7 +118,7 @@ class Driver(SystemWideDevice):
             default_recycle=self.config['default_recycle'],
             max_pulse_ms=self.config['max_pulse_ms'],
             max_pulse_power=self.config['max_pulse_power'],
-            max_hold_power = self._hold_power)
+            max_hold_power=self.config['max_hold_power'])
         platform_settings = dict(self.config['platform_settings']) if self.config['platform_settings'] else dict()
 
         if not self.platform.features['allow_empty_numbers'] and self.config['number'] is None:
@@ -179,7 +179,7 @@ class Driver(SystemWideDevice):
         elif self.config['allow_enable']:
             max_hold_power = 1.0
         elif self._hold_power:
-            max_hold_power = self.config['default_hold_power'].evaluate({})
+            max_hold_power = self._hold_power
 
         if hold_power > max_hold_power:
             raise DriverLimitsError("Driver {} may not be enabled with hold_power {} because max_hold_power is {}".
